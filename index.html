@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Miracle &amp; Okenwa | #ExoticPair2026/2027</title>
+<meta name="title" content="Miracle &amp; Okenwa | #ExoticPair2026/2027">
+<meta name="description" content="You are invited to celebrate our union in marriage.">
+<link rel="canonical" href="https://gocportfolio.github.io/U-O2027/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Miracle &amp; Okenwa">
+<meta property="og:title" content="Miracle &amp; Okenwa | #ExoticPair2026/2027">
+<meta property="og:description" content="You are invited to celebrate our union in marriage.">
+<meta property="og:url" content="https://gocportfolio.github.io/U-O2027/">
+<meta property="og:image" content="https://gocportfolio.github.io/U-O2027/assets/og-image-2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A sealed wedding invitation envelope with the initials U and O">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Miracle &amp; Okenwa | #ExoticPair2026/2027">
+<meta name="twitter:description" content="You are invited to celebrate our union in marriage.">
+<meta name="twitter:image" content="https://gocportfolio.github.io/U-O2027/assets/og-image-2.jpg">
+<meta name="theme-color" content="#3f0917">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="assets/envelope-card.webp">
+<link rel="preload" as="image" href="assets/photos/hero-1.webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Montserrat:wght@500;600&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.className='js'+(/[?&]nointro/.test(location.search)?'':' intro-on')</script>
+<noscript><style>#intro,#sound{display:none}</style></noscript>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div id="intro" role="dialog" aria-modal="true" aria-label="Wedding invitation envelope">
+  <button type="button" id="skip" class="chip">Skip</button>
+  <p class="greet" id="greet" hidden></p>
+  <div class="env-stage" id="stage">
+    <div class="env part env-back"></div>
+    <figure class="env-card" id="envCard"><img src="assets/envelope-card.webp" alt="Miracle and Okenwa" width="700" height="694"></figure>
+    <div class="env part env-front">
+      <svg viewBox="0 0 690 432" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0L345 232L0 432Z" fill="#e8dab5"/><path d="M690 0L345 232L690 432Z" fill="#e8dab5"/>
+        <path d="M0 432L345 210L690 432Z" fill="#f1e6ca"/>
+        <path d="M0 0L345 232L690 0M0 432L345 210L690 432" fill="none" stroke="#c9b27c" stroke-width="2"/>
+      </svg>
+      <p class="invited">YOU ARE INVITED</p>
+    </div>
+    <div class="env part env-flap" id="flap"><div class="face front"></div><div class="face back"></div></div>
+    <svg class="env-flowers part" viewBox="0 0 130 168" aria-hidden="true">
+      <path d="M38 130C18 92 18 60 30 38c20 22 28 56 8 92z" fill="#405c28"/><path d="M42 138c22-26 56-24 88-8-22 28-62 32-88 8z" fill="#5a7a36"/>
+      <g id="fl" fill="#fff" stroke="#e8ddc0"><ellipse cx="34" cy="10" rx="6" ry="11"/><ellipse cx="34" cy="10" rx="6" ry="11" transform="rotate(72 34 24)"/><ellipse cx="34" cy="10" rx="6" ry="11" transform="rotate(144 34 24)"/><ellipse cx="34" cy="10" rx="6" ry="11" transform="rotate(216 34 24)"/><ellipse cx="34" cy="10" rx="6" ry="11" transform="rotate(288 34 24)"/><circle cx="34" cy="24" r="5" fill="#e8b33c" stroke="none"/></g>
+      <use href="#fl" transform="translate(48 22)"/><use href="#fl" transform="translate(10 66) scale(.95)"/>
+    </svg>
+    <button type="button" id="seal" class="seal" aria-label="Open the invitation">
+      <span class="half l"></span><span class="half r"></span>
+    </button>
+  </div>
+  <p class="hint" id="hint">Tap the seal to open</p>
+</div>
+
+<button type="button" id="sound" class="chip" aria-pressed="false" aria-label="Mute music">
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16 9a4 4 0 010 6M18.5 6.500a8 8 0 010 11"/><path class="off" d="M16 9l5 6M21 9l-5 6"/></svg>
+</button>
+<audio id="music" loop preload="none"></audio>
+
+<main id="main" tabindex="-1">
+  <header class="hero">
+    <div class="slider" id="slider" aria-roledescription="carousel" aria-label="Photos of the couple">
+      <div id="slides"></div>
+      <div class="dots"><span id="dots"></span><button type="button" id="pause" class="pause" aria-label="Pause slideshow">❚❚</button></div>
+    </div>
+    <div class="hero-text">
+      <p class="hash" data-cfg="couple.hashtag"></p>
+      <p class="tagline" data-cfg="couple.tagline"></p>
+      <h1><span class="script gold" data-cfg="couple.brideHero"></span><span class="amp">&amp;</span><span class="script gold" data-cfg="couple.groomHero"></span></h1>
+      <p class="caps date" data-cfg="event.dateLong"></p>
+      <p class="label" data-cfg="event.city"></p>
+      <a class="cue" href="#invitation">Scroll<span aria-hidden="true">⌄</span></a>
+    </div>
+  </header>
+
+  <section class="section paper-bg" id="invitation" aria-label="Invitations">
+    <div class="wrap cards" id="cards"></div>
+  </section>
+
+  <section class="section dark countdown-sec" aria-labelledby="cd-h">
+    <div class="wrap reveal">
+      <h2 id="cd-h" class="script gold">Counting down</h2>
+      <div id="countdown" class="countdown" role="timer"></div>
+      <p id="married" class="married script gold" hidden></p>
+      <div class="btns">
+        <a class="btn" id="gcal" target="_blank" rel="noopener">Add to Google Calendar</a>
+        <button type="button" class="btn ghost" id="ics">Apple / Outlook (.ics)</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section paper-bg" aria-labelledby="ven-h">
+    <div class="wrap">
+      <h2 id="ven-h" class="heading reveal">Venue &amp; Transport</h2>
+      <div class="venues" id="venues"></div>
+    </div>
+  </section>
+
+  <section class="section dark fotd">
+    <div class="wrap reveal">
+      <p class="script gold" data-cfg="fatherOfDay.label"></p>
+      <p class="fotd-name" data-cfg="fatherOfDay.name"></p>
+    </div>
+  </section>
+
+  <section class="section paper-bg" aria-labelledby="story-h">
+    <div class="wrap">
+      <h2 id="story-h" class="heading reveal">Our Story</h2>
+      <p class="intro-line reveal" data-cfg="story.intro"></p>
+      <ol class="timeline" id="timeline"></ol>
+      <p class="closing reveal" data-cfg="story.closing"></p>
+    </div>
+  </section>
+
+  <section class="section dark" aria-labelledby="gal-h">
+    <div class="wrap">
+      <h2 id="gal-h" class="heading gold reveal">Gallery</h2>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
+
+  <section class="section dark toast-sec" aria-labelledby="toast-h">
+    <div class="wrap reveal">
+      <h2 id="toast-h" class="script gold">A Wedding Toast</h2>
+      <div id="toastLines"></div>
+    </div>
+  </section>
+
+  <section class="section paper-bg" id="rsvp" aria-labelledby="rsvp-h">
+    <div class="wrap narrow">
+      <h2 id="rsvp-h" class="heading">RSVP</h2>
+      <p class="label center">Traditional Marriage · 26th December</p>
+      <p class="center">Reply below to receive your personal QR gate pass.</p>
+      <button type="button" class="btn ghost center-btn" id="showPass" hidden>Show my gate pass</button>
+      <form id="form" class="card" novalidate>
+        <label for="f-name">Full name</label>
+        <input id="f-name" name="name" autocomplete="name" maxlength="80" aria-describedby="e-name">
+        <p class="err" id="e-name"></p>
+        <label for="f-phone">Phone number</label>
+        <input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" aria-describedby="e-phone">
+        <p class="err" id="e-phone"></p>
+        <fieldset aria-describedby="e-attending"><legend>Will you attend?</legend>
+          <label class="radio"><input type="radio" name="attending" value="Yes"> Joyfully accept</label>
+          <label class="radio"><input type="radio" name="attending" value="No"> Regretfully decline</label>
+        </fieldset>
+        <p class="err" id="e-attending"></p>
+        <label for="f-guests">Number of people on this pass (including you)</label>
+        <select id="f-guests" name="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+        <label for="f-msg">Message to the couple (optional)</label>
+        <textarea id="f-msg" name="message" rows="3" maxlength="500"></textarea>
+        <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn" type="submit" id="send">Send RSVP</button>
+      </form>
+      <div id="result" aria-live="polite" tabindex="-1"></div>
+      <div class="btns">
+        <a class="btn ghost" id="wa" target="_blank" rel="noopener">RSVP on WhatsApp</a>
+        <a class="btn ghost" id="call">Call to RSVP</a>
+      </div>
+      <dl class="contacts" id="contacts"></dl>
+    </div>
+  </section>
+
+  <section class="section dark" aria-labelledby="gift-h">
+    <div class="wrap narrow">
+      <h2 id="gift-h" class="heading gold reveal">Gifts</h2>
+      <p class="center reveal" data-cfg="gift.message"></p>
+      <div class="card bank reveal">
+        <p class="label" data-cfg="gift.bank"></p>
+        <p class="acct" data-cfg="gift.number"></p>
+        <p class="caps" data-cfg="gift.name"></p>
+        <button type="button" class="btn" id="copy">Copy account number</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section paper-bg" aria-labelledby="faq-h">
+    <div class="wrap narrow">
+      <h2 id="faq-h" class="heading reveal">Questions &amp; Answers</h2>
+      <div id="faq"></div>
+    </div>
+  </section>
+
+  <section class="section paper-bg" aria-labelledby="ven2-h">
+    <div class="wrap">
+      <h2 id="ven2-h" class="heading reveal">Our Vendors</h2>
+      <dl class="vendors" id="vendors"></dl>
+    </div>
+  </section>
+
+  <footer class="section dark footer">
+    <div class="wrap narrow reveal">
+      <img class="rings" src="assets/rings.webp" alt="" width="420" height="312" loading="lazy">
+      <p class="hash gold" data-cfg="couple.hashtag"></p>
+      <p class="tagline" data-cfg="couple.tagline"></p>
+      <img class="arch" src="assets/photos/footer.webp" alt="Miracle and Okenwa holding hands in burgundy traditional attire" loading="lazy" width="640" height="865">
+      <p data-cfg="footer.thanks"></p>
+      <a class="btn" id="share" target="_blank" rel="noopener">Share on WhatsApp</a>
+      <p class="script gold names" data-cfg="footer.names"></p>
+    </div>
+  </footer>
+</main>
+
+<noscript><div class="noscript"><h1>Miracle &amp; Okenwa</h1><p>Saturday, 26 December 2026, 12 noon. St. John African Primary School, Etinan, Akwa Ibom State.</p><p>RSVP: 0802 721 3268 or 0703 745 3009</p></div></noscript>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <button type="button" class="chip lb-close" aria-label="Close">✕</button>
+  <button type="button" class="chip lb-prev" aria-label="Previous photo">‹</button>
+  <figure><img id="lbImg" alt=""><figcaption><span id="lbCap"></span> <span id="lbCount"></span></figcaption></figure>
+  <button type="button" class="chip lb-next" aria-label="Next photo">›</button>
+</div>
+<div id="toastMsg" role="status" aria-live="polite"></div>
+<script src="qr.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>
