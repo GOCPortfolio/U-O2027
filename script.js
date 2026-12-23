@@ -22,13 +22,13 @@ const CONFIG = {
     { theme: 'trad', title: 'Traditional Marriage', line: 'Joyfully invite you to our traditional marriage on',
       date: 'Saturday, 26th December 2026', time: '12:00 Noon', venue: 'St. John African Primary School, Etinan' },
     { theme: 'wed', title: 'Wedding', line: 'Joyfully invite you to celebrate our union in marriage on',
-      date: 'Sunday, 3rd January 2027', time: '9:00 AM', venue: 'Refreshing Covenant Chapel, By Ikpah Road, off Uyo City Polytechnic Road, Nuehtung (last building). Reception at the same centre.' }
+      date: 'Sunday, 3rd January 2027', time: '9:00 AM', venue: 'Refreshing Covenant Chapel, No. 12 Ekpan\'s Crescent, Nduetong Oku, off Ikpah Road, Uyo, Akwa Ibom State. Reception at the church auditorium.' }
   ],
   venues: [
     { label: 'Traditional Marriage', name: 'St. John African Primary School', address: 'Etinan, Akwa Ibom State',
       mapQuery: 'St. John African Primary School, Etinan, Akwa Ibom, Nigeria', mapsUrl: '' },
-    { label: 'Wedding · 3rd January, 9:00 AM', name: 'Refreshing Covenant Chapel', address: 'By Ikpah Road, off Uyo City Polytechnic Road, Nuehtung. Note: it is the last building.', mapQuery: 'Refreshing Covenant Chapel, Ikpah Road, off City Polytechnic Road, Uyo, Akwa Ibom', mapsUrl: '' },
-    { label: 'Wedding Reception', name: 'Church Auditorium', address: 'Same centre: Refreshing Covenant Chapel, By Ikpah Road, off Uyo City Polytechnic Road, Nuehtung', mapQuery: 'Refreshing Covenant Chapel, Ikpah Road, off City Polytechnic Road, Uyo, Akwa Ibom', mapsUrl: '' },
+    { label: 'Wedding · 3rd January, 9:00 AM', name: 'Refreshing Covenant Chapel', address: 'No. 12 Ekpan\'s Crescent, Nduetong Oku, off Ikpah Road, Uyo, Akwa Ibom State.', mapQuery: "Refreshing Covenant Chapel, No. 12 Ekpan's Crescent, Nduetong Oku, Uyo, Akwa Ibom", mapsUrl: 'https://maps.app.goo.gl/tqYsczpJx4f8Gxay9' },
+    { label: 'Wedding Reception', name: 'Church Auditorium', address: 'Refreshing Covenant Chapel, No. 12 Ekpan\'s Crescent, Nduetong Oku, off Ikpah Road, Uyo, Akwa Ibom State', mapQuery: "Refreshing Covenant Chapel, No. 12 Ekpan's Crescent, Nduetong Oku, Uyo, Akwa Ibom", mapsUrl: 'https://maps.app.goo.gl/tqYsczpJx4f8Gxay9' },
     { label: 'Free Transport · Traditional, 26th December', name: 'Available Motors', address: 'At the former Chinese company, Ikot Ekpene Road, by Ikot Ebido, before Itam flyover, Uyo, Akwa Ibom State. A vehicle provided by the couple will be waiting here.',
       mapQuery: 'Ikot Ebido, Ikot Ekpene Road, near Itam Flyover, Uyo, Akwa Ibom', mapsUrl: '' }
   ],
@@ -259,7 +259,7 @@ function openEnvelope() {
 /* ---- countdown + calendar ---- */
 const events = [
   { name: 'Traditional Marriage', start: new Date(C.event.start), place: `${C.venues[0].name}, ${C.venues[0].address}` },
-  { name: 'Wedding', start: new Date(C.event.weddingStart), place: 'Refreshing Covenant Chapel, By Ikpah Road, off Uyo City Polytechnic Road, Nuehtung' }
+  { name: 'Wedding', start: new Date(C.event.weddingStart), place: 'Refreshing Covenant Chapel, No. 12 Ekpan\'s Crescent, Nduetong Oku, off Ikpah Road, Uyo, Akwa Ibom State' }
 ];
 events.forEach(e => e.end = new Date(+e.start + C.event.hours * 36e5));
 const units = ['Days', 'Hours', 'Minutes', 'Seconds'].map(n => {
@@ -302,7 +302,7 @@ $('#venues').append(...C.venues.map(v => {
     const link = (text, href, cls) => el('a', { className: 'btn ' + cls, href, target: '_blank', rel: 'noopener' }, text);
     box.append(el('div', { className: 'btns' },
       link('Open in Google Maps', v.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${q}`, ''),
-      link('Get directions', `https://www.google.com/maps/dir/?api=1&destination=${q}`, 'ghost')));
+      link('Get directions', v.mapsUrl || `https://www.google.com/maps/dir/?api=1&destination=${q}`, 'ghost')));
   }
   return box;
 }));
