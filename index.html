@@ -75,8 +75,7 @@
       <p class="hash" data-cfg="couple.hashtag"></p>
       <p class="tagline" data-cfg="couple.tagline"></p>
       <h1><span class="script gold" data-cfg="couple.brideHero"></span><span class="amp">&amp;</span><span class="script gold" data-cfg="couple.groomHero"></span></h1>
-      <p class="caps date" data-cfg="event.dateLong"></p>
-      <p class="label" data-cfg="event.city"></p>
+      <div id="heroDates"></div>
       <a class="cue" href="#invitation">Scroll<span aria-hidden="true">⌄</span></a>
     </div>
   </header>
@@ -88,10 +87,11 @@
   <section class="section dark countdown-sec" aria-labelledby="cd-h">
     <div class="wrap reveal">
       <h2 id="cd-h" class="script gold">Counting down</h2>
+      <p class="label" id="cd-for"></p>
       <div id="countdown" class="countdown" role="timer"></div>
       <p id="married" class="married script gold" hidden></p>
       <div class="btns">
-        <a class="btn" id="gcal" target="_blank" rel="noopener">Add to Google Calendar</a>
+        <span class="btns" id="gcal"></span>
         <button type="button" class="btn ghost" id="ics">Apple / Outlook (.ics)</button>
       </div>
     </div>
@@ -127,6 +127,13 @@
     </div>
   </section>
 
+  <section class="section paper-bg" aria-labelledby="vid-h">
+    <div class="wrap">
+      <h2 id="vid-h" class="heading reveal">Moments in Motion</h2>
+      <div class="videos" id="videos"></div>
+    </div>
+  </section>
+
   <section class="section dark toast-sec" aria-labelledby="toast-h">
     <div class="wrap reveal">
       <h2 id="toast-h" class="script gold">A Wedding Toast</h2>
@@ -137,7 +144,7 @@
   <section class="section paper-bg" id="rsvp" aria-labelledby="rsvp-h">
     <div class="wrap narrow">
       <h2 id="rsvp-h" class="heading">RSVP</h2>
-      <p class="label center">Traditional Marriage · 26th December</p>
+      <p class="label center">Traditional Marriage &amp; Wedding</p>
       <p class="center">Reply below to receive your personal QR gate pass.</p>
       <button type="button" class="btn ghost center-btn" id="showPass" hidden>Show my gate pass</button>
       <form id="form" class="card" novalidate>
@@ -152,6 +159,8 @@
           <label class="radio"><input type="radio" name="attending" value="No"> Regretfully decline</label>
         </fieldset>
         <p class="err" id="e-attending"></p>
+        <label for="f-days">Which day will you attend?</label>
+        <select id="f-days" name="days"><option value="Both">Both days</option><option value="Traditional">Traditional only (26th December)</option><option value="Wedding">Wedding only (3rd January)</option></select>
         <label for="f-guests">Number of people on this pass (including you)</label>
         <select id="f-guests" name="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
         <label for="f-msg">Message to the couple (optional)</label>
@@ -208,7 +217,7 @@
   </footer>
 </main>
 
-<noscript><div class="noscript"><h1>Miracle &amp; Okenwa</h1><p>Saturday, 26 December 2026, 12 noon. St. John African Primary School, Etinan, Akwa Ibom State.</p><p>RSVP: 0802 721 3268 or 0703 745 3009</p></div></noscript>
+<noscript><div class="noscript"><h1>Miracle &amp; Okenwa</h1><p>Saturday, 26 December 2026, 12 noon. St. John African Primary School, Etinan, Akwa Ibom State.</p><p>Wedding: Sunday, 3 January 2027, 9am, Refreshing Covenant Chapel, By Ikpah Road, off Uyo City Polytechnic Road, Nuehtung. Reception at the church auditorium.</p><p>RSVP: 0802 721 3268 or 0703 745 3009</p></div></noscript>
 
 <div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
   <button type="button" class="chip lb-close" aria-label="Close">✕</button>

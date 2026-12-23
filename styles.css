@@ -242,3 +242,7 @@ form .btn{width:100%;margin-top:20px}
   .cue{margin-top:12px}
 }
 .invite{padding-bottom:150px}
+
+.videos{display:grid;gap:26px;max-width:360px;margin:auto;text-align:center}
+.videos video{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;background:#000;border:1px solid var(--gold);padding:5px}
+@media (min-width:900px){.videos{grid-template-columns:repeat(3,1fr);max-width:1000px}}

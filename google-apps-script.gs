@@ -6,8 +6,11 @@
  * Staff PIN: Project Settings (gear) > Script Properties > add STAFF_PIN.
  * Never type the PIN into this file if the file is in a public repository.
  */
-var SHEET = 'RSVPs';
-var HEAD = ['Time', 'Code', 'Name', 'Phone', 'Attending', 'Guests', 'Message', 'Checked in at'];
+var SHEET = 'Guest List';
+var HEAD = ['Time', 'Code', 'Name', 'Phone', 'Attending', 'Guests', 'Message', 'Days', 'Traditional check-in', 'Wedding check-in'];
+// Scans before 31 Dec 2026 count for the Traditional; from then on, for the Wedding.
+function today_() { return new Date() < new Date('2026-12-31T00:00:00+01:00') ? 'Traditional' : 'Wedding'; }
+function col_() { return today_() === 'Traditional' ? 8 : 9; }
 
 function sheet_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -32,6 +35,7 @@ function doPost(e) {
     if (!/^UO-[A-Z2-9]{8}$/.test(code) || name.length < 2 || phone.length < 7) return json_({ ok: false, error: 'invalid' });
     var attending = d.attending === 'Yes' ? 'Yes' : 'No';
     var guests = attending === 'Yes' ? Math.min(5, Math.max(1, parseInt(d.guests, 10) || 1)) : 0;
+    var days = ['Both', 'Traditional', 'Wedding'].indexOf(d.days) >= 0 ? d.days : 'Both';
 
     lock.waitLock(20000);
     var sh = sheet_();
@@ -41,14 +45,15 @@ function doPost(e) {
       var samePerson = digits_(rows[i][3]) === phone && String(rows[i][2]).toLowerCase() === name.toLowerCase();
       if (sameCode && !samePerson) return json_({ ok: false, error: 'invalid' });
       if (samePerson) {
-        if (!rows[i][7]) sh.getRange(i + 1, 5, 1, 3).setValues([[attending, guests, clean_(d.message, 500)]]);
-        else guests = rows[i][5];
-        return json_({ ok: true, code: rows[i][1], guests: guests });
+        // once someone has been admitted, their reply is locked
+        if (!rows[i][8] && !rows[i][9]) sh.getRange(i + 1, 5, 1, 4).setValues([[attending, guests, clean_(d.message, 500), days]]);
+        else { guests = rows[i][5]; days = rows[i][7]; }
+        return json_({ ok: true, code: rows[i][1], guests: guests, days: days });
       }
     }
     // the leading ' keeps the zero at the start of phone numbers
-    sh.appendRow([new Date(), code, name, "'" + phone, attending, guests, clean_(d.message, 500), '']);
-    return json_({ ok: true, code: code, guests: guests });
+    sh.appendRow([new Date(), code, name, "'" + phone, attending, guests, clean_(d.message, 500), days, '', '']);
+    return json_({ ok: true, code: code, guests: guests, days: days });
   } catch (err) {
     return json_({ ok: false, error: 'server' });
   } finally {
@@ -66,8 +71,10 @@ function find_(code) {
 function time_(t) { return t ? Utilities.formatDate(new Date(t), 'Africa/Lagos', 'd MMM, h:mm a') : ''; }
 function view_(f) {
   if (!f) return { status: 'NOT FOUND' };
-  var status = f.v[4] !== 'Yes' ? 'DECLINED' : f.v[7] ? 'ALREADY CHECKED IN' : 'VALID';
-  return { status: status, code: f.v[1], name: String(f.v[2]), guests: f.v[5], at: time_(f.v[7]) };
+  var at = f.v[col_()];
+  var listed = f.v[7] === 'Both' || f.v[7] === today_();
+  var status = f.v[4] !== 'Yes' ? 'DECLINED' : !listed ? 'NOT LISTED FOR TODAY' : at ? 'ALREADY CHECKED IN' : 'VALID';
+  return { status: status, code: f.v[1], name: String(f.v[2]), guests: f.v[5], days: f.v[7], at: time_(at) };
 }
 
 /** Called by the check-in page. */
@@ -85,7 +92,7 @@ function checkIn(code, pin) {
     var f = find_(code);
     var before = view_(f);
     if (before.status !== 'VALID') return before;
-    f.sh.getRange(f.row, 8).setValue(new Date());
+    f.sh.getRange(f.row, col_() + 1).setValue(new Date());
     before.status = 'CHECKED IN';
     return before;
   } finally { lock.releaseLock(); }
@@ -105,7 +112,7 @@ function doGet(e) {
     + 'try{$("p").value=localStorage.getItem("pin")||""}catch(e){}'
     + 'function show(r){if(r.error){$("d").textContent=r.error;return}'
     + '$("s").textContent=r.status;$("s").style.background=(r.status==="VALID"||r.status==="CHECKED IN")?"#2e6b1f":"#a3001e";'
-    + '$("n").textContent=r.name||"";$("d").textContent=r.code?("Admits "+r.guests+(r.at?" · checked in "+r.at:"")):""}'
+    + '$("n").textContent=r.name||"";$("d").textContent=r.code?("Admits "+r.guests+" · "+r.days+(r.at?" · checked in "+r.at:"")):""}'
     + 'function fail(){$("d").textContent="Network problem. Try again."}'
     + 'function look(){$("d").textContent="Checking…";google.script.run.withSuccessHandler(show).withFailureHandler(fail).lookup($("c").value)}'
     + 'function admit(){try{localStorage.setItem("pin",$("p").value)}catch(e){}$("d").textContent="Checking in…";'

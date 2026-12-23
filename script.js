@@ -11,6 +11,9 @@ const CONFIG = {
     kind: 'Traditional Marriage',
     joinLine: 'Joyfully invite you to celebrate our union in marriage on',
     start: '2026-12-26T12:00:00+01:00', hours: 4,
+    weddingStart: '2027-01-03T09:00:00+01:00',
+    weddingDateLong: 'Sunday, 3rd January 2027',
+    heroDates: ['Traditional · 26th December 2026', 'Wedding · 3rd January 2027'],
     dateLong: 'Saturday, 26th December 2026',
     timeLabel: '12:00 Noon',
     city: 'Etinan, Akwa Ibom State'
@@ -19,13 +22,14 @@ const CONFIG = {
     { theme: 'trad', title: 'Traditional Marriage', line: 'Joyfully invite you to our traditional marriage on',
       date: 'Saturday, 26th December 2026', time: '12:00 Noon', venue: 'St. John African Primary School, Etinan' },
     { theme: 'wed', title: 'Wedding', line: 'Joyfully invite you to celebrate our union in marriage on',
-      date: 'Date to be announced', time: '', venue: 'Venue to be announced' }
+      date: 'Sunday, 3rd January 2027', time: '9:00 AM', venue: 'Refreshing Covenant Chapel, By Ikpah Road, off Uyo City Polytechnic Road, Nuehtung (last building). Reception at the same centre.' }
   ],
   venues: [
     { label: 'Traditional Marriage', name: 'St. John African Primary School', address: 'Etinan, Akwa Ibom State',
       mapQuery: 'St. John African Primary School, Etinan, Akwa Ibom, Nigeria', mapsUrl: '' },
-    { label: 'Wedding & Reception', name: 'To be announced', address: 'Details coming soon', mapQuery: '', mapsUrl: '' },
-    { label: 'Free Transport from Uyo', name: 'Available Motors', address: 'At the former Chinese company, Ikot Ekpene Road, by Ikot Ebido, before Itam flyover, Uyo, Akwa Ibom State. A vehicle provided by the couple will be waiting here.',
+    { label: 'Wedding · 3rd January, 9:00 AM', name: 'Refreshing Covenant Chapel', address: 'By Ikpah Road, off Uyo City Polytechnic Road, Nuehtung. Note: it is the last building.', mapQuery: 'Refreshing Covenant Chapel, Ikpah Road, off City Polytechnic Road, Uyo, Akwa Ibom', mapsUrl: '' },
+    { label: 'Wedding Reception', name: 'Church Auditorium', address: 'Same centre: Refreshing Covenant Chapel, By Ikpah Road, off Uyo City Polytechnic Road, Nuehtung', mapQuery: 'Refreshing Covenant Chapel, Ikpah Road, off City Polytechnic Road, Uyo, Akwa Ibom', mapsUrl: '' },
+    { label: 'Free Transport · Traditional, 26th December', name: 'Available Motors', address: 'At the former Chinese company, Ikot Ekpene Road, by Ikot Ebido, before Itam flyover, Uyo, Akwa Ibom State. A vehicle provided by the couple will be waiting here.',
       mapQuery: 'Ikot Ebido, Ikot Ekpene Road, near Itam Flyover, Uyo, Akwa Ibom', mapsUrl: '' }
   ],
   colours: [
@@ -60,7 +64,13 @@ const CONFIG = {
     [19,852,1280,'By the window'],
     [20,852,1280,'Regal profile'],
     [21,852,1280,'A glance and a smile'],
-    [22,852,1280,'Hand on arm']
+    [22,852,1280,'Hand on arm'],
+    [23,718,1080,'Match day love'], [24,724,1080,'Team us']
+  ],
+  videos: [
+    { src: 'assets/video/v1.mp4', poster: 'assets/video/v1.webp', title: 'Getting ready' },
+    { src: 'assets/video/v2.mp4', poster: 'assets/video/v2.webp', title: 'The bride in motion' },
+    { src: 'assets/video/v3.mp4', poster: 'assets/video/v3.webp', title: 'Pure joy' }
   ],
   toast: [
     'To Miracle and Okenwa, joined by the hand of God,',
@@ -87,8 +97,8 @@ const CONFIG = {
   },
   faq: [
     { q: 'What should I wear?', a: 'Please dress in any of the colours of the day.', swatches: true },
-    { q: 'Is there transport to the venue?', a: 'Yes. The couple is providing a vehicle from Uyo. It will be waiting at Available Motors, at the former Chinese company on Ikot Ekpene Road, by Ikot Ebido before Itam flyover. Please call an RSVP line to confirm the departure time.' },
-    { q: 'How do I use my QR gate pass?', a: 'After you accept on the RSVP form, save your QR pass to your phone and show it at the entrance. Each pass is unique and covers the number of people shown on it.' },
+    { q: 'Is there transport to the venue?', a: 'Yes. For the traditional marriage on 26th December, the couple is providing a vehicle from Uyo. It will be waiting at Available Motors, at the former Chinese company on Ikot Ekpene Road, by Ikot Ebido before Itam flyover. Please call an RSVP line to confirm the departure time.' },
+    { q: 'How do I use my QR gate pass?', a: 'After you accept on the RSVP form, save your QR pass to your phone and show it at the entrance. Each pass is unique and covers the number of people and the days shown on it.' },
     { q: 'Is there parking?', a: 'Parking details are being confirmed. Please call an RSVP line before the day.' },
     { q: 'What about accommodation?', a: 'For help with places to stay, please call an RSVP line.' },
     { q: 'Who can I contact?', a: 'Mr. Emmanuel David, or call 0802 721 3268 / 0703 745 3009.' },
@@ -148,6 +158,8 @@ $('#cards').append(...C.invitations.map(i => {
     el('img', { className: 'swash', src: 'assets/swash.svg', alt: '', width: 220, height: 24 }),
     p('label', 'Colours of the Day'), list);
 }));
+
+$('#heroDates').append(...C.event.heroDates.map(d => el('p', { className: 'caps date' }, d)));
 
 /* ---- hero slider ---- */
 const slides = C.slides.map((s, i) => el('img', { className: 'slide' + (i ? '' : ' active'), alt: s.alt, width: 760, height: 1140, src: i ? '' : s.src }));
@@ -245,17 +257,20 @@ function openEnvelope() {
 }
 
 /* ---- countdown + calendar ---- */
-const start = new Date(C.event.start), end = new Date(+start + C.event.hours * 36e5);
+const events = [
+  { name: 'Traditional Marriage', start: new Date(C.event.start), place: `${C.venues[0].name}, ${C.venues[0].address}` },
+  { name: 'Wedding', start: new Date(C.event.weddingStart), place: 'Refreshing Covenant Chapel, By Ikpah Road, off Uyo City Polytechnic Road, Nuehtung' }
+];
+events.forEach(e => e.end = new Date(+e.start + C.event.hours * 36e5));
 const units = ['Days', 'Hours', 'Minutes', 'Seconds'].map(n => {
   const b = el('b'); $('#countdown').append(el('div', { className: 'unit' }, b, el('span', {}, n))); return b;
 });
 function tick() {
-  const left = start - Date.now();
-  if (left <= 0) {
-    $('#countdown').hidden = true; $('#married').hidden = false;
-    $('#married').textContent = Date.now() > +end ? 'We are married!' : 'Today is the day!';
-    return;
-  }
+  const next = events.find(e => Date.now() < +e.end);
+  const left = next ? next.start - Date.now() : 0;
+  $('#countdown').hidden = left <= 0; $('#married').hidden = left > 0;
+  $('#cd-for').textContent = next ? `to the ${next.name}` : '';
+  if (left <= 0) { $('#married').textContent = next ? 'Today is the day!' : 'We are married!'; return; }
   const s = Math.floor(left / 1000);
   [s / 86400, s / 3600 % 24, s / 60 % 60, s % 60].forEach((v, i) => {
     const t = String(Math.floor(v)).padStart(2, '0'), b = units[i];
@@ -264,15 +279,17 @@ function tick() {
 }
 tick(); setInterval(tick, 1000);
 const stamp = d => d.toISOString().replace(/[-:]|\.\d{3}/g, '');
-const title = `${C.couple.brideHero} & ${C.couple.groomHero} ${C.event.kind}`;
-const place = `${C.venues[0].name}, ${C.venues[0].address}`;
+const title = e => `${C.footer.names}: ${e.name}`;
 const details = `${C.share.message} ${C.share.url}`;
-$('#gcal').href = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({ action: 'TEMPLATE', text: title, dates: `${stamp(start)}/${stamp(end)}`, location: place, details });
+$('#gcal').append(...events.map(e => el('a', { className: 'btn', target: '_blank', rel: 'noopener',
+  href: 'https://calendar.google.com/calendar/render?' + new URLSearchParams({ action: 'TEMPLATE', text: title(e), dates: `${stamp(e.start)}/${stamp(e.end)}`, location: e.place, details }) },
+  `Google Calendar: ${e.name}`)));
 $('#ics').onclick = () => {
   const esc = s => s.replace(/([,;\\])/g, '\\$1');
-  const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//GOC//Wedding//EN', 'BEGIN:VEVENT', 'UID:uo-20261226@gocportfolio',
-    `DTSTAMP:${stamp(new Date())}`, `DTSTART:${stamp(start)}`, `DTEND:${stamp(end)}`, `SUMMARY:${esc(title)}`,
-    `LOCATION:${esc(place)}`, `DESCRIPTION:${esc(details)}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//GOC//Wedding//EN',
+    ...events.flatMap((e, i) => ['BEGIN:VEVENT', `UID:uo-${i}-${stamp(e.start)}@gocportfolio`, `DTSTAMP:${stamp(new Date())}`,
+      `DTSTART:${stamp(e.start)}`, `DTEND:${stamp(e.end)}`, `SUMMARY:${esc(title(e))}`, `LOCATION:${esc(e.place)}`, `DESCRIPTION:${esc(details)}`, 'END:VEVENT']),
+    'END:VCALENDAR'].join('\r\n');
   const a = el('a', { href: URL.createObjectURL(new Blob([body], { type: 'text/calendar' })), download: C.ics });
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 };
@@ -327,6 +344,22 @@ document.addEventListener('keydown', e => {
   }
 });
 
+/* ---- videos: one at a time, background music steps aside ---- */
+let resumeMusic = false;
+$('#videos').append(...C.videos.map(v => {
+  const vid = el('video', { src: v.src, poster: v.poster, controls: true, playsInline: true, preload: 'none', width: 480, height: 832 });
+  vid.setAttribute('aria-label', v.title);
+  vid.addEventListener('play', () => {
+    $$('#videos video').forEach(o => o !== vid && o.pause());
+    if (!audio.paused) { resumeMusic = true; audio.pause(); }
+  });
+  const back = () => setTimeout(() => {
+    if (resumeMusic && !muted && $$('#videos video').every(o => o.paused)) { resumeMusic = false; audio.play().catch(() => {}); }
+  }, 100);
+  vid.addEventListener('pause', back); vid.addEventListener('ended', back);
+  return el('figure', { className: 'reveal' }, vid, el('figcaption', {}, v.title));
+}));
+
 /* ---- FAQ ---- */
 C.faq.forEach((f, i) => {
   const inner = el('div', {}, f.a);
@@ -364,11 +397,13 @@ $('#call').href = 'tel:' + C.rsvp.call;
 /* ---- RSVP + QR gate pass ---- */
 const form = $('#form'), result = $('#result');
 if (guest) form.elements.name.value = guest;
+const daysText = d => d === 'Both' ? 'the traditional marriage (26th December) and the wedding (3rd January)'
+  : d === 'Wedding' ? 'the wedding on 3rd January 2027' : 'the traditional marriage on 26th December 2026';
 function waLink() {
   const f = form.elements;
   const att = f.attending.value === 'Yes' ? 'I joyfully accept' : f.attending.value === 'No' ? 'I regretfully decline' : 'I would like to RSVP';
   $('#wa').href = `https://wa.me/${C.rsvp.whatsapp}?text=` + encodeURIComponent(
-    `Hello, this is ${f.name.value.trim() || '(my name)'}. ${att} for ${C.footer.names}'s traditional marriage on ${C.event.dateLong}.` + (f.attending.value === 'No' ? '' : ` Number of guests: ${f.guests.value}.`));
+    `Hello, this is ${f.name.value.trim() || '(my name)'}. ${att} for ${C.footer.names}: ${daysText(f.days.value)}.` + (f.attending.value === 'No' ? '' : ` Number of guests: ${f.guests.value}.`));
 }
 form.addEventListener('input', waLink); form.addEventListener('change', waLink); waLink();
 
@@ -376,6 +411,7 @@ function newCode() {
   const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   return 'UO-' + [...crypto.getRandomValues(new Uint8Array(8))].map(n => abc[n % 32]).join('');
 }
+const daysLabel = d => d === 'Both' ? '26 Dec 2026 & 3 Jan 2027' : d === 'Wedding' ? 'Wedding · 3 Jan 2027 · 9:00 AM' : 'Traditional · 26 Dec 2026 · 12 Noon';
 function drawPass(p) {
   const cv = el('canvas', { width: 720, height: 1100 }), x = cv.getContext('2d');
   x.fillStyle = '#fdf8ee'; x.fillRect(0, 0, 720, 1100);
@@ -387,9 +423,9 @@ function drawPass(p) {
     do x.font = `${bold} ${size}px Georgia, serif`; while (x.measureText(t).width > 640 && --size > 14);
     x.fillText(t, 360, y);
   };
-  line(`GATE PASS · ${C.event.kind.toUpperCase()}`, 80, 30, '#f3d48c', 'bold');
+  line('GATE PASS', 80, 30, '#f3d48c', 'bold');
   line(C.footer.names, 145, 54, '#fdf8ee', 'italic');
-  line(`${C.event.dateLong} · ${C.event.timeLabel}`, 197, 24, '#f3d48c');
+  line(daysLabel(p.days), 197, 24, '#f3d48c');
   const q = qrcode(0, 'M'); q.addData(`${C.rsvp.endpoint}?code=${p.code}`); q.make();
   const n = q.getModuleCount(), cell = Math.floor(520 / n), size = cell * n, ox = (720 - size) / 2, oy = 290;
   x.fillStyle = '#fff'; x.fillRect(ox - 32, oy - 32, size + 64, size + 64);
@@ -420,7 +456,7 @@ let pending = null;
 form.addEventListener('submit', async e => {
   e.preventDefault();
   const f = form.elements;
-  const d = { name: f.name.value.trim(), phone: f.phone.value.trim(), attending: f.attending.value, guests: f.guests.value, message: f.message.value.trim(), website: f.website.value };
+  const d = { name: f.name.value.trim(), phone: f.phone.value.trim(), attending: f.attending.value, guests: f.guests.value, days: f.days.value, message: f.message.value.trim(), website: f.website.value };
   const errors = {
     name: d.name.length < 2 ? 'Please enter your name.' : '',
     phone: d.phone.replace(/\D/g, '').length < 7 ? 'Please enter a valid phone number.' : '',
@@ -444,7 +480,7 @@ form.addEventListener('submit', async e => {
     const out = await res.json();
     if (!out.ok) throw new Error(out.error);
     if (d.attending === 'Yes') {
-      saved = { code: out.code, name: d.name, guests: out.guests || d.guests };
+      saved = { code: out.code, name: d.name, guests: out.guests || d.guests, days: out.days || d.days };
       store.set('pass', JSON.stringify(saved));
       showPass(saved, 'Thank you! We have saved your place.');
     } else result.textContent = 'Thank you for letting us know. You will be missed.';
